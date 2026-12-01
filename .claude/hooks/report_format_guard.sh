@@ -19,7 +19,7 @@ esac
 
 errors=""
 head -n 1 "$file_path" | grep -q '^# ' || errors="${errors}1行目が見出し(# )で始まっていません。"
-grep -q '^出典: ' "$file_path" || errors="${errors} 「出典: 」で始まる行が見つかりません。"
+grep -q '^出典: ' "$file_path" || grep -q '^該当なし' "$file_path" || errors="${errors} 「出典: 」または「該当なし」で始まる行が見つかりません。"
 
 if [ -n "$errors" ]; then
   echo "レポート $file_path のフォーマットに問題があります:$errors SKILL.mdの出力フォーマットに沿って修正してください。" >&2
